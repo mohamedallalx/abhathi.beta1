@@ -96,13 +96,12 @@ function cleanQuestions(list) {
   }).filter(Boolean);
 }
 function loadQuestions() {
-  const saved = readJson("questions.json", null);
-  if (saved && typeof saved === "object") return saved;
+  let seeded = {};
   try {
-    return JSON.parse(fs.readFileSync(path.join(__dirname, "seed", "questions.json"), "utf8"));
-  } catch (e) {
-    return {};
-  }
+    seeded = JSON.parse(fs.readFileSync(path.join(__dirname, "seed", "questions.json"), "utf8"));
+  } catch (e) {}
+  const saved = readJson("questions.json", {});
+  return Object.assign({}, seeded, saved && typeof saved === "object" ? saved : {});
 }
 const VALID_KEY = /^[a-z_]{2,30}(:[a-z]{2})?$/;
 
