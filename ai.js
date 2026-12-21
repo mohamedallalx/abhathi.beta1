@@ -21,7 +21,7 @@ window.AI = (function () {
     for (var attempt = 0; attempt < 3; attempt++) {
       var res;
       try {
-        res = await fetch("/api/ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ system: system, user: user, maxTokens: maxTokens || 3000 }) });
+        res = await fetch((window.ABHATHI_API_BASE || "") + "/api/ai", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ system: system, user: user, maxTokens: maxTokens || 3000 }) });
       } catch (e) { if (attempt === 2) throw new Error("تعذّر الاتصال بخادم الموقع. تأكد من أنه يعمل."); await sleep(1500 * (attempt + 1)); continue; }
       var data = await res.json().catch(function () { return {}; });
       if ((res.status === 429 || res.status === 502) && attempt < 2 && !/مفتاح|صلاحية|غير موجود|مُعدّ/.test(data.error || "")) { await sleep(2500 * (attempt + 1)); continue; }
