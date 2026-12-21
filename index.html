@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أبحاثي — أبحاثك تبدأ من هنا</title>
+<script>
+/* يُطبَّق الثيم قبل أول رسم لتفادي الوميض */
+(function(){var t;try{t=localStorage.getItem("abhathi:theme")}catch(e){}
+if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="app">
+  <aside>
+    <div class="logo"><span class="mark">أ</span><b>أبحاثي</b></div>
+    <div class="tag">أبحاثك تبدأ من هنا</div>
+    <nav id="nav">
+      <a href="#/" data-r="home"><span class="ic">⌂</span>الرئيسية</a>
+      <a href="#/create" data-r="create"><span class="ic">✦</span>إنشاء بحث جديد</a>
+      <a href="#/mine" data-r="mine"><span class="ic">▤</span>أبحاثي</a>
+      <a href="#/fav" data-r="fav"><span class="ic">★</span>المفضلة</a>
+      <a href="#/settings" data-r="settings"><span class="ic">⚙</span>الإعدادات</a>
+      <a href="#/help" data-r="help"><span class="ic">?</span>الدعم والمساعدة</a>
+      <a href="#/admin" data-r="admin"><span class="ic">🛡</span>لوحة المسؤول</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع"><span class="ico" id="themeIco">☾</span><span class="lbl" id="themeLbl">الوضع الداكن</span></button>
+  </aside>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<script src="catalog.js"></script>
+<script src="zip.js"></script>
+<script src="docx.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
