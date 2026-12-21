@@ -17,7 +17,7 @@ const crypto = require("node:crypto");
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, "data"));
 const PUBLIC_DIR = __dirname;
-const STATIC_FILES = new Set(["index.html", "style.css", "app.js", "ai.js", "catalog.js", "docx.js", "zip.js"]);
+const STATIC_FILES = new Set(["index.html", "style.css", "app.js", "ai.js", "catalog.js", "docx.js", "zip.js", "config.js"]);
 const UPSTREAM = (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/$/, "");
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
