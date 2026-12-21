@@ -95,7 +95,15 @@ function cleanQuestions(list) {
     return { id, text: text.slice(0, 600), subs };
   }).filter(Boolean);
 }
-const loadQuestions = () => readJson("questions.json", {});
+function loadQuestions() {
+  const saved = readJson("questions.json", null);
+  if (saved && typeof saved === "object") return saved;
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, "seed", "questions.json"), "utf8"));
+  } catch (e) {
+    return {};
+  }
+}
 const VALID_KEY = /^[a-z_]{2,30}(:[a-z]{2})?$/;
 
 /* ---------- مساعدات HTTP ---------- */
