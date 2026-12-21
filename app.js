@@ -84,7 +84,7 @@
   var srv = { aiReady: null, questions: {}, qLoaded: false, qError: false };
   async function jfetch(method, url, body) {
     try {
-      var res = await fetch(url, { method: method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+      var res = await fetch((window.ABHATHI_API_BASE || "") + url, { method: method, credentials: "include", headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
       var data = await res.json().catch(function () { return {}; });
       return { ok: res.ok, status: res.status, data: data };
     } catch (e) { return { ok: false, status: 0, data: { error: "تعذّر الاتصال بالخادم. شغّل الموقع عبر: node server.js" } }; }
