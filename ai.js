@@ -1,4 +1,4 @@
-/* الاتصال بـ Claude API والاسترجاع من الأدلة المرفوعة. المفتاح يُخزَّن في متصفحك فقط. */
+/* الاتصال بخدمة الذكاء الاصطناعي عبر خادم الموقع. مفتاح API محفوظ على الخادم ولا يصل إلى المتصفح. */
 window.AI = (function () {
   var LANG_NAME = { ar: "اللغة العربية الفصحى", en: "English", fr: "français", es: "español", it: "italiano", de: "Deutsch" };
   var STYLE = {
