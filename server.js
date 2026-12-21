@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * خادم «أبحاثي» — بلا أي اعتماديات (Node 18+ فقط).
- *  - يقدّم ملفات public/.
+ *  - يقدّم ملفات الواجهة الموجودة في جذر المستودع بقائمة سماح محددة.
  *  - يحفظ مفتاح API على الخادم فقط ويمرّر طلبات الذكاء الاصطناعي عبر /api/ai (المفتاح لا يصل للمتصفح أبدًا).
  *  - قاعدة الأسئلة (data/questions.json) مستقلة عن كود الواجهة وتُدار من لوحة المسؤول.
  *
@@ -16,7 +16,8 @@ const crypto = require("node:crypto");
 
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, "data"));
-const PUBLIC_DIR = path.join(__dirname, "public");
+const PUBLIC_DIR = __dirname;
+const STATIC_FILES = new Set(["index.html", "style.css", "app.js", "ai.js", "catalog.js", "docx.js", "zip.js"]);
 const UPSTREAM = (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/$/, "");
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -220,9 +221,12 @@ async function api(req, res, url) {
 
 /* ---------- الملفات الثابتة ---------- */
 function serveStatic(req, res, url) {
-  let rel = decodeURIComponent(url.pathname); if (rel === "/") rel = "/index.html";
-  const full = path.normalize(path.join(PUBLIC_DIR, rel));
-  if (!full.startsWith(PUBLIC_DIR + path.sep)) return send(res, 403, "Forbidden", { "Content-Type": "text/plain" });
+  let rel;
+  try { rel = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, "Bad request", { "Content-Type": "text/plain" }); }
+  if (rel === "/") rel = "/index.html";
+  const name = rel.replace(/^\\/+/, "");
+  if (name.includes("/") || !STATIC_FILES.has(name)) return send(res, 404, "Not found", { "Content-Type": "text/plain" });
+  const full = path.join(PUBLIC_DIR, name);
   fs.readFile(full, (err, buf) => {
     if (err) return send(res, 404, "Not found", { "Content-Type": "text/plain" });
     send(res, 200, buf, { "Content-Type": MIME[path.extname(full)] || "application/octet-stream", "Cache-Control": "no-cache" });
