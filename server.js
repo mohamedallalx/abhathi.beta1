@@ -267,7 +267,7 @@ const server = http.createServer(async (req, res) => {
     logErr("server", e); send(res, 500, { error: "حدث خطأ في الخادم" });
   }
 });
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
   console.log("Abhathi is running at http://localhost:" + PORT + "  (keep this window open)");
   console.log("AI key: " + (activeKey() ? "set (" + keySource() + ")" : "NOT SET - add it at http://localhost:" + PORT + "/#/admin"));
 });
