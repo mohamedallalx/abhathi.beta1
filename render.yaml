@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: abhathi-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_ORIGINS
+        value: "https://mohamedallalx.github.io"
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
