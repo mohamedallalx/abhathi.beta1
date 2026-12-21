@@ -1,0 +1,9 @@
+# Server-side runtime data: API key, admin hash, and editable questions
+/data/
+*.log
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+Thumbs.db
