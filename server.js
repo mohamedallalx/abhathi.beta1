@@ -113,7 +113,24 @@ function readBody(req, max) {
     req.on("error", reject);
   });
 }
-const sameOrigin = (req) => { const o = req.headers.origin; return !o || (() => { try { return new URL(o).host === req.headers.host; } catch (e) { return false; } })(); };
+const APP_ORIGINS = new Set((process.env.APP_ORIGINS || "").split(",").map((x) => x.trim()).filter(Boolean));
+function allowedOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return false;
+  if (APP_ORIGINS.has(origin)) return true;
+  try { return new URL(origin).host === req.headers.host; } catch (e) { return false; }
+}
+function corsHeaders(req) {
+  const origin = req.headers.origin;
+  if (!origin || !allowedOrigin(req)) return {};
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin"
+  };
+}
 const scrub = (s) => { let t = String(s == null ? "" : s); const k = activeKey(); if (k) t = t.split(k).join("[مخفي]"); return t.replace(/sk-ant-[A-Za-z0-9_\-]+/g, "[مخفي]"); };
 
 /* ---------- الاتصال بالمزوّد ---------- */
@@ -151,7 +168,13 @@ const logErr = (scope, e) => { errorLog.unshift({ at: new Date().toISOString(), 
 /* ---------- المسارات ---------- */
 async function api(req, res, url) {
   const p = url.pathname, m = req.method;
-  if (m !== "GET" && !sameOrigin(req)) return send(res, 403, { error: "مصدر غير مسموح" });
+  const origin = req.headers.origin;
+  if (origin && !allowedOrigin(req)) return send(res, 403, { error: "مصدر غير مسموح" });
+  if (m !== "GET" && !origin) return send(res, 403, { error: "يجب إرسال الطلب من الموقع المسموح" });
+  const ch = corsHeaders(req);
+  Object.keys(ch).forEach((k) => res.setHeader(k, ch[k]));
+  if (m === "OPTIONS") return send(res, 204, "");
+
 
   if (p === "/api/status" && m === "GET") return send(res, 200, { aiReady: !!activeKey() }); // لا يُرجع أي جزء من المفتاح
   if (p === "/api/questions" && m === "GET") return send(res, 200, { questions: loadQuestions() });
@@ -175,11 +198,11 @@ async function api(req, res, url) {
     const b = await readBody(req, 4096);
     if (!checkPw(b.password)) return send(res, 401, { error: "كلمة المرور غير صحيحة" });
     const t = crypto.randomBytes(32).toString("hex"); sessions.set(t, Date.now() + SESSION_MS);
-    return send(res, 200, { ok: true }, { "Set-Cookie": "abh_admin=" + t + "; HttpOnly; SameSite=Strict; Path=/; Max-Age=" + SESSION_MS / 1000 });
+    return send(res, 200, { ok: true }, { "Set-Cookie": "abh_admin=" + t + "; HttpOnly; SameSite=" + ((req.headers["x-forwarded-proto"] === "https" || req.socket.encrypted) ? "None; Secure" : "Lax") + "; Path=/; Max-Age=" + SESSION_MS / 1000 });
   }
   if (p === "/api/admin/logout" && m === "POST") {
     const t = parseCookies(req).abh_admin; if (t) sessions.delete(t);
-    return send(res, 200, { ok: true }, { "Set-Cookie": "abh_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0" });
+    return send(res, 200, { ok: true }, { "Set-Cookie": "abh_admin=; HttpOnly; SameSite=" + ((req.headers["x-forwarded-proto"] === "https" || req.socket.encrypted) ? "None; Secure" : "Lax") + "; Path=/; Max-Age=0" });
   }
   if (p === "/api/admin/me" && m === "GET") return send(res, 200, { admin: isAdmin(req) });
 
