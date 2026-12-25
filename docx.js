@@ -16,22 +16,30 @@ window.buildDocx = (function () {
     };
     var pb = "<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>";
     var body = "";
-    body += P(t.year, { jc: "center", size: 24, after: 600 }) + P(t.project, { jc: "center", size: 30 }) + P(meta.title, { jc: "center", bold: true, size: 52, after: 400 });
-    body += P(t.subject + ": " + meta.subjectName, { jc: "center" });
-    if (r.input.groupName && r.input.groupName.trim()) body += P(t.group + ": " + r.input.groupName, { jc: "center" });
-    body += P("", { after: 300 }) + P(t.students + ":", { bold: true });
-    st.forEach(function (s, i) { body += P((i + 1) + ". " + s.fullName, { after: 80 }); });
-    body += P("", { after: 200 }) + P(t.supervisor + ": " + r.input.supervisor) + P(t.school + ": " + r.input.school) + P(t.admin + ": " + r.input.educationalAdministration) + pb;
-    body += P(t.toc, { bold: true, size: 36, jc: "center" });
-    body += "<w:p><w:pPr>" + (rtl ? "<w:bidi/>" : "") + "</w:pPr><w:r><w:fldChar w:fldCharType=\"begin\" w:dirty=\"true\"/></w:r><w:r><w:instrText xml:space=\"preserve\"> TOC \\o \"1-1\" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType=\"separate\"/></w:r><w:r>" + rpr({ size: 22 }) + "<w:t>" + x(t.tocHint) + "</w:t></w:r><w:r><w:fldChar w:fldCharType=\"end\"/></w:r></w:p>" + pb;
-    if (c.mainQuestion) body += P(t.mainQ + ": " + c.mainQuestion, { bold: true });
+    // 1. ورقة البيانات أول صفحة، مع عدم اختراع أي بيانات.
+    body += P(t.year, { jc: "center", size: 24, after: 300 });
+    body += P("ورقة بيانات البحث", { jc: "center", bold: true, size: 38, after: 260 });
+    body += P(t.subject + ": " + meta.subjectName, { jc: "center", bold: true });
+    body += P("عنوان البحث: " + meta.title, { jc: "center" });
+    body += P(t.mainQ + ": " + (c.mainQuestion || r.input.mainQuestion || ""), { jc: "center", bold: true });
+    body += P(t.students + ":", { bold: true });
+    st.forEach(function (s, i) { body += P((i + 1) + ". " + s.fullName + (s.subQuestion ? " — " + s.subQuestion : ""), { after: 80 }); });
+    body += P(t.supervisor + ": " + r.input.supervisor);
+    body += P(t.school + ": " + r.input.school);
+    body += P(t.admin + ": " + r.input.educationalAdministration) + pb;
+    // 2. صفحة العنوان
+    body += P(t.project, { jc: "center", size: 30, after: 300 }) + P(meta.title, { jc: "center", bold: true, size: 52, after: 400 }) + pb;
+    // 3. السؤال الرئيسي فقط، بلا مقدمات مولّدة.
+    body += P(t.mainQ, { jc: "center", bold: true, size: 36, after: 260 });
+    body += P(c.mainQuestion || r.input.mainQuestion || "", { jc: "center", size: 30, after: 260 }) + pb;
+    // 4-6. المقدمة والمحتوى والخاتمة من الأقسام.
     (c.sections || []).forEach(function (s) {
       body += P(s.heading, { style: "Heading1", bold: true, size: 32, after: 160 });
       if (s.kind === "student" && st[s.studentIndex]) body += P(st[s.studentIndex].fullName + " — " + st[s.studentIndex].subQuestion, { bold: true, size: 24 });
       (s.body || "").split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean).forEach(function (p) { body += P(p, { jc: "both" }); });
     });
     if (c.references && c.references.length) {
-      body += P(t.refs, { style: "Heading1", bold: true, size: 32 });
+      body += pb + P(t.refs, { style: "Heading1", bold: true, size: 32 });
       c.references.forEach(function (ref, i) { body += P((i + 1) + ". " + ref); });
     }
     var NS = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"";

@@ -3,6 +3,14 @@
   "version": "2.0.0",
   "private": true,
   "description": "أبحاثي — منصة المشروعات البحثية للبكالوريا المصرية",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
 }

@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أبحاثي — أبحاثك تبدأ من هنا</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="أبحاثي — أبحاثك تبدأ من هنا">
+<meta property="og:description" content="ابدأ رحلتك البحثية مع أبحاثي.">
+<meta property="og:image" content="__ABHATHI_OG_IMAGE_URL__">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="شعار أبحاثي">
+<link rel="icon" type="image/png" href="assets/abhathi-logo.webp.png">
+<link rel="apple-touch-icon" href="assets/abhathi-logo.webp.png">
 <script>
 /* يُطبَّق الثيم قبل أول رسم لتفادي الوميض */
 (function(){var t;try{t=localStorage.getItem("abhathi:theme")}catch(e){}
@@ -17,17 +25,17 @@ document.documentElement.setAttribute("data-theme",t)})();
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="app">
-  <aside>
-    <div class="logo"><span class="mark">أ</span><b>أبحاثي</b></div>
+  <aside hidden>
+    <div class="logo"><img class="mark" src="assets/abhathi-logo.webp.png" alt="" aria-hidden="true"><b>أبحاثي</b></div>
     <div class="tag">أبحاثك تبدأ من هنا</div>
     <nav id="nav">
       <a href="#/" data-r="home"><span class="ic">⌂</span>الرئيسية</a>
       <a href="#/create" data-r="create"><span class="ic">✦</span>إنشاء بحث جديد</a>
       <a href="#/mine" data-r="mine"><span class="ic">▤</span>أبحاثي</a>
+      <a href="#/payment" data-r="payment"><span class="ic">₪</span>شراء وتفعيل</a>
       <a href="#/fav" data-r="fav"><span class="ic">★</span>المفضلة</a>
       <a href="#/settings" data-r="settings"><span class="ic">⚙</span>الإعدادات</a>
       <a href="#/help" data-r="help"><span class="ic">?</span>الدعم والمساعدة</a>
-      <a href="#/admin" data-r="admin"><span class="ic">🛡</span>لوحة المسؤول</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع"><span class="ico" id="themeIco">☾</span><span class="lbl" id="themeLbl">الوضع الداكن</span></button>
   </aside>

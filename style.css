@@ -39,7 +39,7 @@ a{color:var(--p1);text-decoration:none}a:hover{text-decoration:underline}
 aside{width:262px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-left:1px solid var(--border);position:sticky;top:0;height:100vh;padding:20px 14px;flex-shrink:0;display:flex;flex-direction:column}
 .logo{display:flex;align-items:center;gap:10px;padding:0 8px}
 .logo b{font-size:28px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gradmove 8s ease infinite}
-.logo span.mark{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(109,74,255,.4)}
+.logo img.mark{display:block;width:38px;height:38px;object-fit:contain;flex:0 0 auto}
 .tag{font-size:12px;color:var(--muted);padding:2px 10px 16px}
 nav{display:flex;flex-direction:column;gap:3px;flex:1}
 nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;color:var(--muted);font-weight:700;font-size:14px;transition:transform .2s,background .2s,color .2s;text-decoration:none}
@@ -51,6 +51,8 @@ nav a .ic{width:20px;text-align:center;font-size:16px}
 .theme-btn .ico{display:inline-block;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .theme-btn:active .ico{transform:rotate(180deg) scale(1.2)}
 main{flex:1;padding:32px;min-width:0}.wrap{max-width:980px;margin:0 auto}
+aside[hidden]{display:none!important}
+#nav a[hidden]{display:none!important}
 h1{font-size:26px;margin:0 0 6px;font-weight:800;letter-spacing:-.2px}h2{font-size:17px;margin:0 0 10px;font-weight:800}
 .lead{color:var(--muted);margin:0 0 18px;font-size:14px}
 
@@ -61,6 +63,19 @@ h1{font-size:26px;margin:0 0 6px;font-weight:800;letter-spacing:-.2px}h2{font-si
 .hero::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);top:-90px;left:-60px}
 .hero h1,.hero .lead{color:#fff;position:relative;z-index:1}.hero .lead{opacity:.92}
 .hero .btn{background:#fff;color:#4b2bd6;position:relative;z-index:1}.hero .btn:hover{background:#f3eeff}
+.auth-welcome{max-width:640px;margin:9vh auto 0;text-align:center;padding:clamp(24px,6vw,52px)}
+.auth-mark{display:block;width:clamp(48px,16vw,62px);height:clamp(48px,16vw,62px);object-fit:contain;margin:0 auto 14px}
+.auth-welcome .lead,.auth-card .lead{margin-top:8px}
+.auth-options{margin-top:28px}.auth-options .btn{text-align:center;padding:15px}
+.admin-gate-entry{margin-top:24px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.admin-gate-entry p{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+.admin-login-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(16,20,35,.58);backdrop-filter:blur(4px)}
+.admin-login-dialog{position:relative;width:min(100%,420px);margin:0;text-align:right;box-shadow:var(--shadow-h)}
+.admin-login-dialog h2{padding-left:36px}.admin-login-dialog .mut{margin:0 0 16px}
+.admin-login-close{position:absolute;top:12px;left:14px;width:34px;height:34px;border:0;border-radius:10px;background:var(--surface2);color:var(--muted);font-size:23px;line-height:1;cursor:pointer}
+.auth-card{max-width:720px;margin:6vh auto 0}
+.auth-card>.btn{min-width:180px}
+.auth-card .mut a{font-weight:800}
+.account-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;margin-bottom:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:700}
 .grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 
@@ -81,6 +96,14 @@ input,textarea,select{width:100%;border:1px solid var(--border);border-radius:14
 input:focus,textarea:focus,select:focus{border-color:var(--p1);box-shadow:0 0 0 4px color-mix(in srgb,var(--p1) 20%,transparent)}
 textarea{line-height:2;resize:vertical}input:disabled,textarea:disabled{background:var(--surface2);opacity:.8}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
+.password-field{position:relative;display:block;width:100%}.password-field input{padding-right:48px}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.password-toggle:hover,.password-toggle:focus-visible{background:var(--surface2);color:var(--p1)}
+.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-auth{border-top:1px solid var(--border);margin-top:22px;padding-top:16px}.social-auth>.mut{text-align:center;margin-bottom:12px}
+.social{direction:ltr;text-align:center;padding:10px 8px;font-size:12px;box-shadow:none;background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.social:hover{background:var(--surface2);box-shadow:var(--shadow)}
+.social.unavailable{opacity:.55;cursor:not-allowed}
 
 /* مؤشر الخطوات */
 .stepper{margin:6px 0 22px}
@@ -130,6 +153,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
 .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:10px 0 4px}
 .progress>i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .6s cubic-bezier(.4,0,.2,1);position:relative}
 .progress.active>i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.3) 0 10px,transparent 10px 20px);animation:stripes 1s linear infinite}
+.generation-state{display:flex;align-items:center;gap:9px;margin:12px 0 8px}
 .skel{background:linear-gradient(90deg,var(--surface2) 25%,var(--border) 50%,var(--surface2) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:10px;height:14px}
 @keyframes shimmer{to{background-position:-200% 0}}
 .checkmark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;animation:pop .5s}

@@ -15,19 +15,30 @@ window.AI = (function () {
     second_language: "Texte simple et correct au niveau scolaire dans la langue demandée."
   };
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function requestIdFor() {
+    if (!window.crypto || !window.crypto.getRandomValues) throw new Error("تعذّر إنشاء معرّف آمن لطلب البحث.");
+    var bytes = new Uint8Array(16), id = "ai-";
+    window.crypto.getRandomValues(bytes);
+    for (var i = 0; i < bytes.length; i++) id += bytes[i].toString(16).padStart(2, "0");
+    return id;
+  }
 
   /** كل طلبات الذكاء الاصطناعي تمرّ عبر خادم الموقع؛ المفتاح محفوظ هناك ولا يصل للمتصفح أبدًا. */
-  async function callModel(system, user, maxTokens, onUsage) {
+  async function callModel(system, user, maxTokens, onUsage, permit) {
+    if (!permit || !permit.token || !permit.researchId) throw new Error("تصريح البحث غير متاح. ابدأ البحث من جديد.");
+    var aiRequestId = requestIdFor();
     for (var attempt = 0; attempt < 3; attempt++) {
       var res;
       try {
-        res = await fetch((window.ABHATHI_API_BASE || "") + "/api/ai", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ system: system, user: user, maxTokens: maxTokens || 3000 }) });
+        res = await fetch((window.ABHATHI_API_BASE || "") + "/api/ai", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ system: system, user: user, maxTokens: maxTokens || 3000, permit: permit.token, researchId: permit.researchId, aiRequestId: aiRequestId }) });
       } catch (e) { if (attempt === 2) throw new Error("تعذّر الاتصال بخادم الموقع. تأكد من أنه يعمل."); await sleep(1500 * (attempt + 1)); continue; }
       var data = await res.json().catch(function () { return {}; });
+      if (res.status === 409 && data.pending && attempt < 2) { await sleep(1500 * (attempt + 1)); continue; }
       if ((res.status === 429 || res.status === 502) && attempt < 2 && !/مفتاح|صلاحية|غير موجود|مُعدّ/.test(data.error || "")) { await sleep(2500 * (attempt + 1)); continue; }
       if (!res.ok) throw new Error(data.error || ("خطأ من الخادم: " + res.status));
       if (onUsage && data.usage) onUsage(data.usage.input || 0, data.usage.output || 0);
-      return data.text || "";
+      if (typeof data.text !== "string" || !data.text.trim()) throw new Error("لم يُرجع النموذج محتوى صالحًا. أعد المحاولة.");
+      return data.text.trim();
     }
   }
 

@@ -11,7 +11,11 @@ services:
         value: "22"
       - key: APP_ORIGINS
         value: "https://mohamedallalx.github.io"
+      - key: AI_PROVIDER
+        value: "anthropic"
       - key: ADMIN_PASSWORD
         generateValue: true
       - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
         sync: false
